@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Flan Eatery · Personel</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#1F2A44">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Flan">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1F2A44;--caramel:#D08A2E;--bg:#F6F3EE;--card:#fff;--line:#E4DED3;--muted:#7B8294;--danger:#B3402F;--ok:#3E7C6B}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 'DM Sans',system-ui,sans-serif}
+#app{max-width:480px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column}
+header{background:var(--ink);color:#fff;padding:calc(12px + env(safe-area-inset-top)) 16px 12px;display:flex;justify-content:space-between;align-items:center}
+.logo{font:22px 'DM Serif Display',serif;letter-spacing:.2px}.logo i{color:var(--caramel);font-style:normal}
+.who{font-size:12px;opacity:.8;text-align:right}.who button{background:none;border:0;color:var(--caramel);font:inherit;font-size:12px;padding:0;margin-left:6px;cursor:pointer}
+main{flex:1;padding:14px 14px 96px}
+h2{font:22px 'DM Serif Display',serif;margin:2px 0 10px}
+nav{position:fixed;bottom:0;left:0;right:0;max-width:480px;margin:0 auto;background:#fff;border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;background:none;border:0;padding:9px 0 8px;color:var(--muted);font:600 10px 'DM Sans',sans-serif;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer}
+nav button.on{color:var(--caramel)}
+svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}
+label{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);margin:8px 0 4px}
+input,select{width:100%;font:inherit;padding:10px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.btn{width:100%;margin-top:10px;padding:12px;border:0;border-radius:10px;background:var(--ink);color:#fff;font:700 14px 'DM Sans',sans-serif;cursor:pointer}
+.btn.c{background:var(--caramel)}.btn.d{background:var(--danger)}.btn.s{width:auto;margin:0;padding:8px 12px;font-size:12px}
+.muted{color:var(--muted);font-size:12px}.empty{color:var(--muted);font-size:13px;padding:6px 2px}
+.cal{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px}
+.ch{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.ch b{font:17px 'DM Serif Display',serif;text-transform:capitalize}.ch button{background:none;border:0;font-size:20px;color:var(--ink);padding:2px 10px;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center}
+.grid span{font-size:10px;color:var(--muted);padding:2px 0}
+.day{position:relative;aspect-ratio:1;border:1.5px solid transparent;border-radius:10px;background:none;font:500 13px 'DM Sans',sans-serif;color:var(--ink);cursor:pointer}
+.day.today{border-color:var(--caramel)}.day.sel{background:var(--ink);color:#fff}
+.day b{position:absolute;bottom:4px;left:50%;margin-left:-2px;width:4px;height:4px;border-radius:50%;background:var(--caramel)}
+.dh{display:flex;justify-content:space-between;align-items:center;margin:14px 0 6px;padding-left:9px;border-left:4px solid var(--c);font-weight:700}
+.dh span{background:var(--c);color:#fff;border-radius:99px;font-size:11px;padding:1px 8px}
+.shift{display:flex;justify-content:space-between;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:6px}
+.shift.me{border-color:var(--caramel);background:#FFF8EE}
+.shift .t{font:700 14px 'DM Sans',monospace}.x{background:none;border:0;color:var(--danger);font-size:18px;cursor:pointer;padding:0 4px}
+.clock{font:700 44px 'DM Sans',monospace;text-align:center;margin:8px 0;font-variant-numeric:tabular-nums}
+.tag{display:inline-block;background:var(--c);color:#fff;border-radius:99px;font-size:10px;font-weight:700;padding:2px 8px;text-transform:uppercase}
+.big{text-align:center;padding:22px 12px}.live{background:#FBEDE9;border-color:#E9B8AD}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:7px 4px;border-bottom:1px solid var(--line);text-align:left}th{font-size:11px;color:var(--muted);text-transform:uppercase}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:84px;background:var(--ink);color:#fff;padding:10px 16px;border-radius:99px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90%;text-align:center}
+#toast.on{opacity:1}
+.login{padding:calc(60px + env(safe-area-inset-top)) 22px 22px}.login .logo{font-size:38px;color:var(--ink)}
+.err{color:var(--danger);font-size:13px;min-height:18px;margin-top:8px}
+</style>
+</head>
+<body>
+<div id="app"></div><div id="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script>
+<script>
+const sb = supabase.createClient(CONFIG.SUPABASE_URL, CONFIG.SUPABASE_ANON_KEY);
+const $ = (s, el = document) => el.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad = n => String(n).padStart(2, '0');
+const ymd = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const hm = t => (t || '').slice(0, 5);
+const DEPTS = [['mutfak','Mutfak'],['bar','Bar'],['servis','Servis']];
+const DCOL = {mutfak:'#D08A2E', bar:'#3E7C6B', servis:'#5B6FB5'};
+const dname = k => (DEPTS.find(d => d[0] === k) || [0, '—'])[1];
+const ROLES = [['staff','Personel'],['chef','Şef'],['admin','Admin']];
+const mins = (a, b) => { const [h1,m1] = a.split(':').map(Number), [h2,m2] = b.split(':').map(Number); let d = h2*60+m2-(h1*60+m1); return d < 0 ? d + 1440 : d; };
+const fdur = m => `${Math.floor(m/60)}s ${Math.round(m%60)}dk`;
+const fclock = ms => { const t = Math.max(0, Math.floor(ms/1000)); const h = Math.floor(t/3600); return (h ? h+':' : '') + pad(Math.floor(t%3600/60)) + ':' + pad(t%60); };
+const flabel = ds => new Date(ds + 'T00:00:00').toLocaleDateString('tr-TR', {day:'numeric', month:'long', weekday:'long'});
+const ftime = iso => new Date(iso).toLocaleTimeString('tr-TR', {hour:'2-digit', minute:'2-digit'});
+const dayRange = ds => { const a = new Date(ds + 'T00:00:00'), b = new Date(a); b.setDate(b.getDate()+1); return [a.toISOString(), b.toISOString()]; };
+const IC = {
+  shifts:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+  time:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  break:'<path d="M4 8h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8z"/><path d="M17 10h2a2 2 0 0 1 0 4h-2M8 3v2M12 3v2"/>',
+  stock:'<path d="M3 7l9-4 9 4v10l-9 4-9-4V7z"/><path d="M3 7l9 4 9-4M12 11v10"/>',
+  admin:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M17 5a3.5 3.5 0 0 1 0 6.5M18.5 14.5a6.5 6.5 0 0 1 3 5.5"/>'
+};
+const S = { me:null, profiles:[], pmap:{}, tab:'shifts', month:new Date(), sel:ymd(new Date()), shifts:[], te:[] };
+let tmr;
+
+function toast(m) { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('on'), 2600); }
+const pname = id => S.pmap[id]?.full_name || '—';
+const opts = (list, sel) => list.map(([v, n]) => `<option value="${esc(v)}"${v === sel ? ' selected' : ''}>${esc(n)}</option>`).join('');
+
+/* ---------- Oturum ---------- */
+function renderLogin(msg) {
+  clearInterval(tmr);
+  $('#app').innerHTML = `<div class="login"><div class="logo">Flan <i>Eatery</i></div><p class="muted">Personel girişi</p>
+  <form id="lf"><label>E-posta</label><input id="em" type="email" autocomplete="username" required>
+  <label>Şifre</label><input id="pw" type="password" autocomplete="current-password" required>
+  <button class="btn c" type="submit">Giriş yap</button><div class="err" id="lerr">${esc(msg || '')}</div></form></div>`;
+  $('#lf').addEventListener('submit', e => { e.preventDefault(); A.login(); });
+}
+async function afterLogin(user) {
+  const { data: me } = await sb.from('profiles').select('*').eq('id', user.id).single();
+  if (!me || !me.active) { await sb.auth.signOut(); return renderLogin('Hesabın aktif değil. Yöneticine başvur.'); }
+  S.me = me;
+  const { data: ps } = await sb.from('profiles').select('*').order('full_name');
+  S.profiles = ps || []; S.pmap = Object.fromEntries(S.profiles.map(p => [p.id, p]));
+  go('shifts');
+}
+function go(t) {
+  S.tab = t; clearInterval(tmr);
+  const tabs = [['shifts','Vardiya'],['time','Mesai'],['break','Mola']];
+  if (['chef','admin'].includes(S.me.role)) tabs.push(['stock','Stok']);
+  if (S.me.role === 'admin') tabs.push(['admin','Yönetim']);
+  $('#app').innerHTML = `<header><div class="logo">Flan <i>Eatery</i></div><div class="who">${esc(S.me.full_name)}<br>${esc(ROLES.find(r => r[0] === S.me.role)[1])}${S.me.department ? ' · ' + esc(dname(S.me.department)) : ''}<button data-a="logout">Çıkış</button></div></header>
+  <main id="view"></main><nav>${tabs.map(([k, n]) => `<button data-a="tab" data-t="${k}" class="${k === t ? 'on' : ''}"><svg viewBox="0 0 24 24">${IC[k]}</svg>${n}</button>`).join('')}</nav>`;
+  ({shifts:viewShifts, time:viewTime, break:viewBreak, stock:viewStock, admin:viewAdmin})[t]();
+}
+
+/* ---------- Vardiya takvimi ---------- */
+async function viewShifts() {
+  const y = S.month.getFullYear(), m = S.month.getMonth();
+  const first = new Date(y, m, 1), last = new Date(y, m + 1, 0);
+  const { data } = await sb.from('shifts').select('*').gte('shift_date', ymd(first)).lte('shift_date', ymd(last)).order('start_time');
+  S.shifts = data || [];
+  const marked = new Set(S.shifts.map(s => s.shift_date)), today = ymd(new Date());
+  let cells = '<i></i>'.repeat((first.getDay() + 6) % 7);
+  for (let d = 1; d <= last.getDate(); d++) {
+    const ds = ymd(new Date(y, m, d));
+    cells += `<button class="day${ds === S.sel ? ' sel' : ''}${ds === today ? ' today' : ''}" data-a="selDay" data-d="${ds}">${d}${marked.has(ds) ? '<b></b>' : ''}</button>`;
+  }
+  const isAdmin = S.me.role === 'admin', day = S.shifts.filter(s => s.shift_date === S.sel);
+  const list = DEPTS.map(([k, n]) => {
+    const rows = day.filter(s => s.department === k);
+    return `<div class="dh" style="--c:${DCOL[k]}">${n}<span>${rows.length}</span></div>` + (rows.length ? rows.map(s => `<div class="shift${s.employee_id === S.me.id ? ' me' : ''}"><div>${esc(pname(s.employee_id))}<div class="t">${hm(s.start_time)} – ${hm(s.end_time)}</div></div>${isAdmin ? `<button class="x" data-a="delShift" data-id="${s.id}">✕</button>` : ''}</div>`).join('') : '<div class="empty">Vardiya yok</div>');
+  }).join('');
+  const emps = S.profiles.filter(p => p.active && p.department);
+  const form = isAdmin ? `<h2 style="margin-top:22px">Vardiya ekle</h2><div class="card"><label>Personel</label><select id="se">${emps.map(p => `<option value="${p.id}">${esc(p.full_name)} — ${esc(dname(p.department))}</option>`).join('')}</select>
+  <div class="row2"><div><label>Başlangıç günü</label><input id="sf" type="date" value="${S.sel}"></div><div><label>Bitiş günü</label><input id="st" type="date" value="${S.sel}"></div></div>
+  <div class="row2"><div><label>Giriş</label><input id="ss" type="time" value="09:00"></div><div><label>Çıkış</label><input id="sx" type="time" value="17:00"></div></div>
+  <div class="muted" style="margin-top:6px">Haftalık plan için başlangıç–bitiş günü aralığı seç; her güne ayrı vardiya eklenir.</div>
+  <button class="btn c" data-a="addShifts">Vardiyaları ekle</button></div>` : '';
+  $('#view').innerHTML = `<h2>Vardiya takvimi</h2><div class="cal"><div class="ch"><button data-a="prevM">‹</button><b>${S.month.toLocaleDateString('tr-TR', {month:'long', year:'numeric'})}</b><button data-a="nextM">›</button></div>
+  <div class="grid">${['Pzt','Sal','Çar','Per','Cum','Cmt','Paz'].map(d => `<span>${d}</span>`).join('')}${cells}</div></div>
+  <div class="muted" style="margin-top:12px">${esc(flabel(S.sel))}</div>${list}${form}`;
+}
+
+/* ---------- Mesai ---------- */
+async function viewTime() {
+  const { data } = await sb.from('time_entries').select('*').eq('employee_id', S.me.id).order('work_date', {ascending:false}).limit(30);
+  S.te = data || [];
+  const today = ymd(new Date()), cur = S.te.find(t => t.work_date === today);
+  $('#view').innerHTML = `<h2>Mesai giriş / çıkış</h2><div class="card"><label>Tarih</label><input id="td" type="date" value="${today}">
+  <div class="row2"><div><label>Giriş</label><input id="ti" type="time" value="${cur ? hm(cur.check_in) : ''}"></div><div><label>Çıkış</label><input id="to" type="time" value="${cur ? hm(cur.check_out) : ''}"></div></div>
+  <button class="btn c" data-a="saveTime">Kaydet</button></div>
+  <div class="muted" style="margin:14px 0 6px">SON KAYITLAR</div>
+  ${S.te.slice(0, 14).map(t => `<div class="shift"><div>${esc(flabel(t.work_date))}<div class="t">${hm(t.check_in)} – ${hm(t.check_out)}</div></div><span class="tag" style="--c:#3E7C6B">${fdur(mins(t.check_in, t.check_out))}</span></div>`).join('') || '<div class="empty">Kayıt yok.</div>'}`;
+  $('#td').addEventListener('change', e => { const x = S.te.find(t => t.work_date === e.target.value); $('#ti').value = x ? hm(x.check_in) : ''; $('#to').value = x ? hm(x.check_out) : ''; });
+}
+
+/* ---------- Mola (sunucu saatine göre, uygulama kapalıyken de sayar) ---------- */
+async function viewBreak() {
+  const [a, b] = dayRange(ymd(new Date()));
+  const [{ data: open }, { data: done }] = await Promise.all([
+    sb.from('breaks').select('*').eq('employee_id', S.me.id).is('ended_at', null).maybeSingle(),
+    sb.from('breaks').select('*').eq('employee_id', S.me.id).not('ended_at', 'is', null).gte('started_at', a).lt('started_at', b).order('started_at')
+  ]);
+  const total = (done || []).reduce((s, x) => s + (new Date(x.ended_at) - new Date(x.started_at)) / 60000, 0);
+  $('#view').innerHTML = `<h2>Mola</h2><div class="card big${open ? ' live' : ''}">${open
+    ? `<span class="tag" style="--c:#B3402F">Molada</span><div class="clock" id="clk">00:00</div><div class="muted">Başlangıç ${ftime(open.started_at)} · uygulamayı kapatsan da sayılır</div><button class="btn d" data-a="stopBreak" data-id="${open.id}">Molayı bitir</button>`
+    : `<div class="muted">Şu an molada değilsin</div><button class="btn" data-a="startBreak">Molaya çık</button>`}</div>
+  <div style="display:flex;justify-content:space-between;margin:14px 0 6px"><span class="muted">BUGÜNKÜ MOLALAR</span><b>Toplam ${fdur(total)}</b></div>
+  ${(done || []).map(x => `<div class="shift"><div class="t">${ftime(x.started_at)} – ${ftime(x.ended_at)}</div><span class="tag" style="--c:#3E7C6B">${fdur((new Date(x.ended_at) - new Date(x.started_at)) / 60000)}</span></div>`).join('') || '<div class="empty">Henüz mola yok.</div>'}`;
+  if (open) { const f = () => { const el = $('#clk'); if (!el) return clearInterval(tmr); el.textContent = fclock(Date.now() - new Date(open.started_at)); }; f(); tmr = setInterval(f, 1000); }
+}
+
+/* ---------- Stok (şef + admin) ---------- */
+async function viewStock() {
+  const isAdmin = S.me.role === 'admin';
+  const [{ data: prods }, { data: se }] = await Promise.all([
+    sb.from('products').select('*').eq('active', true).order('name'),
+    sb.from('stock_entries').select('product_id,quantity,entered_by,created_at').order('created_at', {ascending:false}).limit(1000)
+  ]);
+  const latest = {}; (se || []).forEach(e => { if (!latest[e.product_id]) latest[e.product_id] = e; });
+  const mine = (prods || []).filter(p => isAdmin || p.department === S.me.department);
+  const body = DEPTS.filter(([k]) => isAdmin || k === S.me.department).map(([k, n]) => {
+    const rows = mine.filter(p => p.department === k);
+    return `<div class="dh" style="--c:${DCOL[k]}">${n}<span>${rows.length}</span></div>` + (rows.map(p => { const l = latest[p.id];
+      return `<div class="card"><div style="display:flex;justify-content:space-between"><b>${esc(p.name)}</b>${isAdmin ? `<button class="x" data-a="archProduct" data-id="${p.id}">✕</button>` : ''}</div>
+      <div class="muted">${l ? `Son: ${l.quantity} ${esc(p.unit)} · ${esc(pname(l.entered_by))} · ${new Date(l.created_at).toLocaleString('tr-TR', {day:'numeric', month:'short', hour:'2-digit', minute:'2-digit'})}` : 'Henüz giriş yok'}</div>
+      <div style="display:flex;gap:8px;margin-top:8px"><input type="number" min="0" step="any" inputmode="decimal" id="q-${p.id}" placeholder="Miktar (${esc(p.unit)})"><button class="btn c s" data-a="saveStock" data-id="${p.id}">Kaydet</button></div></div>`; }).join('') || '<div class="empty">Ürün yok</div>');
+  }).join('');
+  const add = isAdmin ? `<h2 style="margin-top:22px">Ürün ekle</h2><div class="card"><label>Ürün adı</label><input id="pn"><div class="row2"><div><label>Departman</label><select id="pd">${opts(DEPTS)}</select></div><div><label>Birim</label><input id="pu" placeholder="kg, adet, lt"></div></div><button class="btn" data-a="addProduct">Ürünü ekle</button></div>` : '';
+  $('#view').innerHTML = `<h2>${isAdmin ? 'Stok takibi' : 'Stok girişi'}</h2>${body}${add}`;
+}
+
+/* ---------- Yönetim (admin) ---------- */
+async function viewAdmin() {
+  const today = ymd(new Date());
+  $('#view').innerHTML = `<h2>Gün sonu raporu</h2><div class="card"><input id="rd" type="date" value="${today}"><div id="rep" style="margin-top:8px"></div></div>
+  <h2 style="margin-top:22px">Ekip</h2><div class="muted" style="margin-bottom:8px">Yeni hesap: Supabase › Authentication › Add user. Sonra burada rol ve departman ata.</div>
+  ${S.profiles.map(p => `<div class="card"><label style="margin-top:0">Ad soyad</label><input id="pn-${p.id}" value="${esc(p.full_name)}">
+  <div class="row2"><div><label>Rol</label><select id="pr-${p.id}">${opts(ROLES, p.role)}</select></div><div><label>Departman</label><select id="pd-${p.id}"><option value="">—</option>${opts(DEPTS, p.department)}</select></div></div>
+  <label style="display:flex;gap:8px;align-items:center;text-transform:none;font-size:13px"><input type="checkbox" id="pa-${p.id}" style="width:auto"${p.active ? ' checked' : ''}> Aktif</label>
+  <button class="btn s" style="margin-top:8px" data-a="saveProf" data-id="${p.id}">Kaydet</button></div>`).join('')}`;
+  $('#rd').addEventListener('change', loadReport); loadReport();
+}
+async function loadReport() {
+  const ds = $('#rd').value; if (!ds) return; const [a, b] = dayRange(ds);
+  const [{ data: te }, { data: br }] = await Promise.all([
+    sb.from('time_entries').select('*').eq('work_date', ds),
+    sb.from('breaks').select('*').not('ended_at', 'is', null).gte('started_at', a).lt('started_at', b)
+  ]);
+  let tot = 0;
+  const rows = S.profiles.filter(p => p.active && p.department).map(p => {
+    const t = (te || []).find(x => x.employee_id === p.id), w = t ? mins(t.check_in, t.check_out) : null;
+    const m = (br || []).filter(x => x.employee_id === p.id).reduce((s, x) => s + (new Date(x.ended_at) - new Date(x.started_at)) / 60000, 0);
+    const net = w == null ? null : Math.max(0, w - m); tot += net || 0;
+    return `<tr><td>${esc(p.full_name)}<br><span class="tag" style="--c:${DCOL[p.department]}">${esc(dname(p.department))}</span></td><td>${w == null ? '—' : fdur(w)}</td><td>${fdur(m)}</td><td><b>${net == null ? '—' : fdur(net)}</b></td></tr>`;
+  }).join('');
+  $('#rep').innerHTML = `<table><tr><th>Personel</th><th>Mesai</th><th>Mola</th><th>Net</th></tr>${rows}<tr><td colspan="3"><b>Toplam net</b></td><td><b>${fdur(tot)}</b></td></tr></table>`;
+}
+
+/* ---------- Eylemler ---------- */
+const A = {
+  async login() { $('#lerr').textContent = ''; const { data, error } = await sb.auth.signInWithPassword({ email: $('#em').value.trim(), password: $('#pw').value }); if (error) return $('#lerr').textContent = 'E-posta veya şifre hatalı.'; afterLogin(data.user); },
+  async logout() { await sb.auth.signOut(); S.me = null; renderLogin(); },
+  tab: d => go(d.t),
+  prevM() { S.month = new Date(S.month.getFullYear(), S.month.getMonth() - 1, 1); viewShifts(); },
+  nextM() { S.month = new Date(S.month.getFullYear(), S.month.getMonth() + 1, 1); viewShifts(); },
+  selDay(d) { S.sel = d.d; viewShifts(); },
+  async addShifts() {
+    const emp = S.pmap[$('#se').value], f = $('#sf').value, t = $('#st').value, s = $('#ss').value, x = $('#sx').value;
+    if (!emp || !f || !t || !s || !x || t < f) return toast('Bilgileri kontrol et.');
+    const rows = []; for (let d = new Date(f + 'T00:00:00'); ymd(d) <= t && rows.length < 62; d.setDate(d.getDate() + 1)) rows.push({ employee_id: emp.id, department: emp.department, shift_date: ymd(d), start_time: s, end_time: x, created_by: S.me.id });
+    const { error } = await sb.from('shifts').insert(rows); if (error) return toast(error.message); toast(rows.length + ' vardiya eklendi'); viewShifts();
+  },
+  async delShift(d) { if (!confirm('Bu vardiya silinsin mi?')) return; const { error } = await sb.from('shifts').delete().eq('id', d.id); if (error) return toast(error.message); viewShifts(); },
+  async saveTime() {
+    const w = $('#td').value, i = $('#ti').value, o = $('#to').value; if (!w || !i || !o) return toast('Giriş ve çıkış saatini gir.');
+    const { error } = await sb.from('time_entries').upsert({ employee_id: S.me.id, work_date: w, check_in: i, check_out: o }, { onConflict: 'employee_id,work_date' });
+    if (error) return toast(error.message); toast('Kaydedildi'); viewTime();
+  },
+  async startBreak() { const { error } = await sb.from('breaks').insert({ employee_id: S.me.id }); if (error) return toast('Zaten açık bir molan var.'); viewBreak(); },
+  async stopBreak(d) { const { error } = await sb.from('breaks').update({ ended_at: new Date().toISOString() }).eq('id', d.id); if (error) return toast(error.message); viewBreak(); },
+  async saveStock(d) {
+    const q = $('#q-' + d.id).value; if (q === '' || Number(q) < 0) return toast('Miktar gir.');
+    const { error } = await sb.from('stock_entries').insert({ product_id: d.id, quantity: Number(q), entered_by: S.me.id }); if (error) return toast(error.message); toast('Stok kaydedildi'); viewStock();
+  },
+  async addProduct() { const n = $('#pn').value.trim(); if (!n) return toast('Ürün adı gir.'); const { error } = await sb.from('products').insert({ name: n, department: $('#pd').value, unit: $('#pu').value.trim() || 'adet' }); if (error) return toast(error.message); viewStock(); },
+  async archProduct(d) { if (!confirm('Ürün listeden kaldırılsın mı? (geçmiş kayıtlar durur)')) return; const { error } = await sb.from('products').update({ active: false }).eq('id', d.id); if (error) return toast(error.message); viewStock(); },
+  async saveProf(d) {
+    const id = d.id, role = $('#pr-' + id).value, dept = $('#pd-' + id).value || null;
+    if (id === S.me.id && role !== 'admin') return toast('Kendi admin yetkini kaldıramazsın.');
+    const { error } = await sb.from('profiles').update({ full_name: $('#pn-' + id).value.trim(), role, department: dept, active: $('#pa-' + id).checked }).eq('id', id);
+    if (error) return toast(error.message);
+    const { data: ps } = await sb.from('profiles').select('*').order('full_name'); S.profiles = ps || []; S.pmap = Object.fromEntries(S.profiles.map(p => [p.id, p])); toast('Güncellendi');
+  }
+};
+document.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (b && A[b.dataset.a]) A[b.dataset.a](b.dataset, b); });
+
+(async () => {
+  const { data: { session } } = await sb.auth.getSession();
+  session ? afterLogin(session.user) : renderLogin();
+})();
+</script>
+</body>
+</html>
